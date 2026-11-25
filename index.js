@@ -12,5 +12,17 @@ import SurfController from "./controllers/SurfController.js";
 
 // Rota principal
 app.get("/", function(req, res){
-    res
-})
+    res.render("index");
+});
+
+// Importando Rotas
+app.use('/api/Surfers', require('./routes/Surfers.js'));
+
+const port = 8080;
+app.listen(port, function(error){
+    if(error){
+        console.log(`Não foi possível iniciar o localhost. Erro: ${error}`);
+    } else {
+        console.log(`O servidor foi iniciado com sucesso em http://localhost:${port}/`);
+    };
+});
