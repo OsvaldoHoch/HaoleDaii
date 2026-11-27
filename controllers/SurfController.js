@@ -4,8 +4,8 @@ export default class SurfController {
 
     static async getAllSurfers(req, res) {
         try {
-            const { data: surfers, error } = await supabase
-                .from('Surfers')
+            let { data: surfers, error } = await supabase
+                .from('surfers')
                 .select('*');
 
             if (error) {

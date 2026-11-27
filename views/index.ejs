@@ -2,11 +2,15 @@
 <%- include ('partials/navbar.ejs') %>
 
 <ul>
-    <% Surfers.forEach(Surfer => { %>
-    <li><%= Surfer.id %></li>
-    <li><%= Surfer.nome %></li>
-    <li><%= Surfer.prancha %></li>
-  <% }) %>
+  <% if (locals.surfers && surfers.length > 0) { %>
+    <% surfers.forEach(surfer => { %>
+      <li><%= surfer.id %></li>
+      <li><%= surfer.nome %></li>
+      <li><%= surfer.prancha %></li>
+    <% }) %>
+  <% } else { %>
+    <li>Nenhum surfista encontrado.</li>
+  <% } %>
 </ul>
 
 <%- include ('partials/footer.ejs') %>

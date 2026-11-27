@@ -6,8 +6,8 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try{
         // Busca dados da tabela
-        const { data, error } = await supabase //
-        .from('Surfers')
+        let { data, error } = await supabase //
+        .from('surfers')
         .select('*'); 
 
         if(error) throw error;

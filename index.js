@@ -13,12 +13,11 @@ app.use(express.static('public'));
 import SurfController from "./controllers/SurfController.js";
 
 // Rota principal
-app.get("/", function(req, res){
-    res.render("index");
-});
+// No index.js
+app.get("/", SurfController.getAllSurfers);
 
 // Importando Rotas
-app.use('/api/Surfers', surfersRoute);
+app.use('/api/surfers', surfersRoute);
 
 
 const port = 8080;

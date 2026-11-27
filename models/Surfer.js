@@ -5,8 +5,8 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try {
         // 1. Busca os dados
-        const { data, error } = await supabase
-            .from('Surfers')
+        let { data, error } = await supabase
+            .from('surfers')
             .select('*');
 
         // 2. Verifica se houve erro ANTES de qualquer outra coisa
