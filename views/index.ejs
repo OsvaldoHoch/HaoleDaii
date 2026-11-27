@@ -1,0 +1,12 @@
+<%- include ('partials/header.ejs') %>
+<%- include ('partials/navbar.ejs') %>
+
+<ul>
+    <% Surfers.forEach(Surfer => { %>
+    <li><%= Surfer.id %></li>
+    <li><%= Surfer.nome %></li>
+    <li><%= Surfer.prancha %></li>
+  <% }) %>
+</ul>
+
+<%- include ('partials/footer.ejs') %>

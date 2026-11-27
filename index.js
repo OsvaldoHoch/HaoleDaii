@@ -1,8 +1,10 @@
 import express from 'express';
+import supabase from './config/db.js'
+import surfersRoute from './routes/surfersRoute.js'
 const app = express();
 
 // Configurando EJS
-app.use(express.urlencoded({extend: true}));
+app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
@@ -16,7 +18,8 @@ app.get("/", function(req, res){
 });
 
 // Importando Rotas
-app.use('/api/Surfers', require('./routes/Surfers.js'));
+app.use('/api/Surfers', surfersRoute);
+
 
 const port = 8080;
 app.listen(port, function(error){

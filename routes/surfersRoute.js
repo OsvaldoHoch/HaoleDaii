@@ -1,6 +1,7 @@
 import express from 'express';
+import supabase from '../config/db.js'
+import SurfController from "../controllers/SurfController.js";
 const router = express.Router();
-const supabase = require();
 
 router.get('/', async (req, res) => {
     try{
@@ -15,3 +16,5 @@ router.get('/', async (req, res) => {
         res.status(500).json({error: err.message});
     }
 });
+
+export default router;
