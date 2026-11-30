@@ -1,0 +1,25 @@
+<%- include ('partials/header.ejs') %>
+  <%- include ('partials/navbar.ejs') %>
+
+    <table>
+      <thead>
+        <th>Surfista</th>
+        <th>Idade</th>
+        <th>Prancha</th>
+        <th>Experiência</th>
+      </thead>
+      <tbody>
+        <% if (locals.surfers && surfers.length> 0) { %>
+          <% surfers.forEach(surfer=> { %>
+            <td><%= surfer.nome %></td>
+            <td><%= surfer.idade %></td>
+            <td><%= surfer.prancha %></td>
+            <td><%= surfer.exp %></td>
+            <% }) %>
+            <% } else { %>
+            <td>Nenhum surfista encontrado.</td>
+            <% } %>
+      </tbody>
+    </table>
+
+<%- include ('partials/footer.ejs') %>

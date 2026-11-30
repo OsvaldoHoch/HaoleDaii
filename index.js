@@ -1,6 +1,7 @@
 import express from 'express';
 import supabase from './config/db.js'
 import surfersRoute from './routes/surfersRoute.js'
+
 const app = express();
 
 // Configurando EJS
@@ -14,10 +15,10 @@ import SurfController from "./controllers/SurfController.js";
 
 // Rota principal
 // No index.js
-app.get("/", SurfController.getAllSurfers);
+app.get('/surfers', SurfController.index);
 
 // Importando Rotas
-app.use('/api/surfers', surfersRoute);
+app.use('/surfers', surfersRoute);
 
 
 const port = 8080;

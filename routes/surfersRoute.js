@@ -3,7 +3,7 @@ import supabase from '../config/db.js'
 import SurfController from "../controllers/SurfController.js";
 const router = express.Router();
 
-router.get('/', async (req, res) => {
+router.get('/surfers', async (req, res) => {
     try{
         // Busca dados da tabela
         let { data, error } = await supabase //
@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
         if(error) throw error;
         res.json(data);
     } catch (error) {
-        res.status(500).json({error: err.message});
+        res.status(500).json({error: error.message});
     }
 });
 

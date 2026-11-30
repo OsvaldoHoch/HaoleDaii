@@ -49,6 +49,7 @@
 }
 .itens a:hover {
     font-size: 3.25vh;
+    color: #ffb649;
 }
 .links {
     display: flex;
@@ -70,6 +71,7 @@
     align-items: center;
     width: 200px;
     height: 3vh;
+    font-size: 2vh;
 }
 .logo-header a {
     text-decoration: none;
